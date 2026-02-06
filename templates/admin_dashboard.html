@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <h1 class="fw-black text-uppercase mb-0">Control <span class="text-danger">Deck</span></h1>
+        <div class="bg-danger text-white px-4 py-2 fw-bold">Pending: {{ pending_count }}</div>
+    </div>
+    
+    <div class="table-responsive bg-white border border-3 border-dark">
+        <table class="table table-hover mb-0">
+            <thead class="bg-dark text-white text-uppercase small">
+                <tr>
+                    <th class="p-3">Event Identity</th>
+                    <th class="p-3">Status</th>
+                    <th class="p-3">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for event in events %}
+                <tr class="align-middle border-bottom">
+                    <td class="p-3 fw-bold">{{ event.event_name }}</td>
+                    <td class="p-3">
+                        {% if event.is_approved %}
+                            <span class="text-primary fw-black">ACTIVE</span>
+                        {% else %}
+                            <span class="text-danger fw-black">OFFLINE</span>
+                        {% endif %}
+                    </td>
+                    <td class="p-3">
+                        {% if not event.is_approved %}
+                        <form action="{% url 'approve_event' event.id %}" method="POST" style="display:inline;">
+                            {% csrf_token %}<button class="btn btn-sm btn-outline-primary fw-bold">APPROVE</button>
+                        </form>
+                        {% endif %}
+                        <form action="{% url 'delete_event_admin' event.id %}" method="POST" style="display:inline;">
+                            {% csrf_token %}<button class="btn btn-sm btn-danger fw-bold ms-2">TERMINATE</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

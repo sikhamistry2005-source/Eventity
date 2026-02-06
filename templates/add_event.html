@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="p-5 bg-white border border-4 border-dark shadow-lg" data-aos="flip-left">
+                <h2 class="fw-black text-uppercase mb-1" style="font-weight: 900;">Event Launch</h2>
+                <p class="text-danger fw-bold mb-4 small">ENTER SYSTEM DATA BELOW</p>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="mb-4">
+                        <label class="fw-bold small text-uppercase">Identifier</label>
+                        <input type="text" name="event_name" class="form-control rounded-0 border-2" placeholder="EVENT NAME" required>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6 mb-4">
+                            <label class="fw-bold small text-uppercase">Type</label>
+                            <input type="text" name="event_type" class="form-control rounded-0 border-2" required>
+                        </div>
+                        <div class="col-6 mb-4">
+                            <label class="fw-bold small text-uppercase">Date</label>
+                            <input type="date" name="event_date" class="form-control rounded-0 border-2" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="fw-bold small text-uppercase">Location Coordinates</label>
+                        <input type="text" name="location" class="form-control rounded-0 border-2" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="fw-bold small text-uppercase">Briefing</label>
+                        <textarea name="description" class="form-control rounded-0 border-2" rows="3" required></textarea>
+                    </div>
+
+                    <div class="mb-5">
+                        <label class="fw-bold small text-uppercase">Cover Asset</label>
+                        <input type="file" name="image" class="form-control rounded-0 border-2">
+                    </div>
+
+                    <button type="submit" class="btn btn-velocity w-100 py-3 text-uppercase">Submit to Registry</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

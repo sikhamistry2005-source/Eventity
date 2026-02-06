@@ -1,0 +1,121 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventity | Move Faster</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --ev-blue: #0A2647; /* Deep Navy */
+            --ev-red: #E11D48;  /* Vibrant Crimson */
+            --ev-white: #FFFFFF;
+            --ev-gradient: linear-gradient(135deg, #0A2647 0%, #E11D48 100%);
+            --ev-glow: 0 0 20px rgba(225, 29, 72, 0.4);
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: #fdfdfd; 
+            color: var(--ev-blue);
+            overflow-x: hidden;
+        }
+
+        /* --- HYPER-ANIMATED NAVBAR --- */
+        .navbar-eventity {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid var(--ev-blue);
+            padding: 15px 0;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .navbar-brand {
+            font-family: 'Syncopate', sans-serif;
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: var(--ev-blue) !important;
+            letter-spacing: -1px;
+        }
+        .navbar-brand span { color: var(--ev-red); text-shadow: var(--ev-glow); }
+
+        .nav-link {
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            color: var(--ev-blue) !important;
+            margin: 0 10px;
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0; height: 3px;
+            bottom: -5px; left: 0;
+            background: var(--ev-red);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        /* Action Button */
+        .btn-velocity {
+            background: var(--ev-blue);
+            color: white !important;
+            border: 2px solid var(--ev-blue);
+            border-radius: 0px; /* Sharp modern look */
+            font-weight: 900;
+            padding: 12px 30px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-velocity:hover {
+            background: var(--ev-red);
+            border-color: var(--ev-red);
+            transform: skewX(-10deg);
+            box-shadow: var(--ev-glow);
+        }
+
+        .main-content { margin-top: 100px; }
+
+        /* Animations */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-up { animation: slideIn 0.8s forwards; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top navbar-eventity">
+        <div class="container">
+            <a class="navbar-brand" href="/">EVEN<span>TITY</span></a>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/my-events/">Registry</a></li>
+                    {% if user.is_staff %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'admin_dashboard' %}" style="color: var(--ev-red) !important;">Control</a></li>
+                    {% endif %}
+                    <li class="nav-item"><a class="btn btn-velocity ms-3" href="/add/">Launch +</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        {% block content %}{% endblock %}
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init({ duration: 1000, once: true });</script>
+</body>
+</html>
